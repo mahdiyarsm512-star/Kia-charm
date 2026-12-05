@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream-50 text-noir-900 antialiased;
+}
+
+.font-display {
+  font-feature-settings: 'liga' 1;
+}
+
+/* Elegant thin scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #faf6ec;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af5f;
+  border-radius: 6px;
+  border: 2px solid #faf6ec;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    to var(--hairline-dir, right),
+    transparent,
+    rgba(212, 175, 95, 0.6),
+    transparent
+  );
+}
+
+[dir='rtl'] .gold-hairline {
+  --hairline-dir: left;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b8944a 8%,
+    #f0dfb8 18%,
+    #e6ce95 30%,
+    #d4af5f 45%,
+    #f0dfb8 60%,
+    #b8944a 90%
+  );
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-ltr 28s linear infinite;
+}
+
+[dir='rtl'] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .animate-scroll-dot {
+    animation: none;
+  }
+}
+
